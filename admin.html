@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Admin Dashboard — NIELIT O'Level Quiz</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Student Test Records, Stats aur Management Panel</p>
+      </div>
+      <a href="index.html" class="btn outline link-btn">Back to Quiz</a>
+    </header>
+
+    <!-- Admin Login Box -->
+    <section id="adminLoginCard" class="card">
+      <h2>Admin Login</h2>
+      <p class="sub-note">Dashboard access karne ke liye username aur password darj karein.</p>
+
+      <div class="form-grid" style="margin-top: 14px;">
+        <div class="form-group">
+          <label for="adminUsername">Admin Username</label>
+          <input type="text" id="adminUsername" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" placeholder="Password enter karein" />
+        </div>
+      </div>
+
+      <div id="adminLoginError" class="error-text"></div>
+
+      <div class="actions-row">
+        <button id="adminLoginBtn" type="button" class="btn primary">Login to Dashboard</button>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard Panel (After Login) -->
+    <section id="adminDashboardCard" class="card hidden">
+      <div class="section-header">
+        <h2>All Student Test Records</h2>
+        <button id="adminLogoutBtn" type="button" class="btn outline small">Logout</button>
+      </div>
+
+      <div class="stats-grid" id="adminStatsGrid"></div>
+
+      <div class="admin-toolbar">
+        <input type="text" id="adminSearchInput" placeholder="Name ya Roll No. se search karein..." />
+        <select id="adminSubjectFilter">
+          <option value="all">All Subjects</option>
+          <option value="writer">Writer</option>
+          <option value="calc">Calc</option>
+          <option value="impress">Impress</option>
+          <option value="all-combined">All Combined</option>
+        </select>
+        <button id="clearAllRecordsBtn" type="button" class="btn danger small">Delete All Records</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Name</th>
+              <th>Roll Number</th>
+              <th>Subject</th>
+              <th>Score</th>
+              <th>Time Taken</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminRecordsBody">
+            <tr>
+              <td colspan="8" class="center-text">Records load ho rahe hain...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase & Admin Scripts -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

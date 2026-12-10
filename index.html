@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>NIELIT O'Level LibreOffice Quiz</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>NIELIT O'Level LibreOffice Quiz</h1>
+        <p>Writer, Calc aur Impress Practice Test</p>
+      </div>
+      <a href="admin.html" class="btn outline link-btn">Admin Panel</a>
+    </header>
+
+    <!-- Student Setup & Subject Selection -->
+    <section id="studentSetupCard" class="card">
+      <h2>Student Details & Subject Selection</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="Apna poora naam likhein..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="studentRoll">Roll Number</label>
+          <input type="text" id="studentRoll" placeholder="Jaise: OLE202601..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="subjectSelect">MCQ Subject</label>
+          <select id="subjectSelect">
+            <option value="writer">LibreOffice Writer</option>
+            <option value="calc">LibreOffice Calc</option>
+            <option value="impress">LibreOffice Impress</option>
+            <option value="all">All Subjects Combined</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="questionCountSelect">Questions Count</label>
+          <select id="questionCountSelect">
+            <option value="10">10 Questions</option>
+            <option value="20">20 Questions</option>
+            <option value="50">50 Questions</option>
+            <option value="100" selected>100 Questions (Full)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="setupError" class="error-text"></div>
+
+      <div class="actions-row">
+        <button id="startQuizBtn" type="button" class="btn primary">Start Test</button>
+      </div>
+    </section>
+
+    <!-- Active Quiz Layout: Left Question Area + Right Jump Section -->
+    <main id="quizWorkspace" class="quiz-layout hidden">
+      <section class="card quiz-main-panel">
+        <div class="quiz-top-bar">
+          <span id="studentBadge" class="badge">Student: -</span>
+          <span id="timerDisplay" class="badge timer-badge">Time Taken: 00:00</span>
+        </div>
+
+        <div class="quiz-meta">
+          <span id="questionProgress">Question 1 / 100</span>
+          <span id="liveScoreDisplay">Score: 0</span>
+        </div>
+
+        <h2 id="questionText" class="question-title">Question yahan aayega...</h2>
+
+        <div id="optionsList" class="options-list"></div>
+
+        <div id="answerFeedback" class="feedback"></div>
+
+        <div class="actions-row">
+          <button id="prevQuestionBtn" type="button" class="btn outline">Previous</button>
+          <button id="nextQuestionBtn" type="button" class="btn primary">Next Question</button>
+          <button id="submitQuizBtn" type="button" class="btn success">Submit Test</button>
+        </div>
+      </section>
+
+      <!-- Right Side Question Jump Section -->
+      <aside class="card question-navigator-panel">
+        <h3>Question Jump</h3>
+        <p class="sub-note">Kisi bhi question number par click karke jump karein.</p>
+
+        <div class="jump-legend">
+          <span><i class="legend-dot active-dot"></i> Current</span>
+          <span><i class="legend-dot answered-dot"></i> Answered</span>
+          <span><i class="legend-dot"></i> Unanswered</span>
+        </div>
+
+        <div id="questionJumpBar" class="question-jump-bar"></div>
+      </aside>
+    </main>
+
+    <!-- Result Summary & Sahi/Galat Answer Review -->
+    <section id="resultCard" class="card hidden">
+      <h2>Test Completed!</h2>
+      <div id="resultSummary" class="result-summary"></div>
+
+      <div class="review-section">
+        <h3>Answer Review (Sahi aur Galat Questions)</h3>
+        <div id="answerReviewList" class="review-list"></div>
+      </div>
+
+      <div class="actions-row">
+        <button id="retakeBtn" type="button" class="btn primary">Take Another Test</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/writer-questions.js"></script>
+  <script src="js/calc-questions.js"></script>
+  <script src="js/impress-questions.js"></script>
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
