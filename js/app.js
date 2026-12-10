@@ -204,10 +204,10 @@ function displayQuestion() {
 
   if (savedAnswer) {
     if (savedAnswer.isCorrect) {
-      answerFeedback.textContent = "Sahi jawab!";
+      answerFeedback.textContent = "Correct Answer !";
       answerFeedback.style.color = "#16a34a";
     } else {
-      answerFeedback.textContent = `Galat jawab! Sahi uttar: ${questionObj.resolvedAnswer}`;
+      answerFeedback.textContent = `Wrong Answer! Correct Answer: ${questionObj.resolvedAnswer}`;
       answerFeedback.style.color = "#dc2626";
     }
   } else {
